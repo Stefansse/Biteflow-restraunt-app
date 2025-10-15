@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: restaurant_postgres
+    ports:
+      - "5433:5432"  # Map container's 5432 to host 5433
+    environment:
+      POSTGRES_DB: restaurantdb
+      POSTGRES_USER: sfn
+      POSTGRES_PASSWORD: sfn123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  postgres_data:
